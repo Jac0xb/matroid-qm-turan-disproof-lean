@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QmTuran.exists_simple_threeConnected_rank5_invKL_not_logConcave_deg1",
+    "QmTuran.invKL_first_turan_ratio_arbitrarily_small"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
