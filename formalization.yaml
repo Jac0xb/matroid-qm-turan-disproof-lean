@@ -78,11 +78,10 @@ automation:
       framework: "Automated theorem proving workflow"
       tool_setup: "AI-assisted counterexample discovery and Lean 4 formalization with Mathlib v4.35.0"
   notes: >-
-    Counterexample discovery (G_{5, 8, q}) and Lean 4.35.0 formalization were carried out with AI
-    assistance under human review by Jacob (@Jac0xb). Built cleanly via `lake build` (2,102 jobs, 0
-    sorry outside Challenge.lean, 0 native_decide, 0 set_option) and verified across all 6 kernels
-    via `lake comparator --paranoid` (Lean paranoid, lean4lean 27,848 decls, nanoda, con-leche
-    27,851 decls --verified, con-ron 27,851 decls --verified, Lean default).
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
+    Checked locally prior to submission with `lake build` and `lake comparator --config
+    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
+    this commit are recorded in Palomar's mechanical verification report.
 fidelity:
   divergences: "None known; FinMatroid, IsSimple, IsThreeConnected, mu, charPoly, klPoly, and invKLPoly follow standard textbook definitions directly."
 
@@ -90,10 +89,11 @@ review:
   status: "self-assessed"
   reviewers: ["Jacob (@Jac0xb)"]
   notes: >-
-    Definitions verified against Gao-Xie (2021) functional equation and incidence-algebra inverse
-    identities. Full Lean v4.35.0 build (2,102 jobs, 0 warnings outside Challenge.lean) and 6-kernel
-    `lake comparator --paranoid` accepted (lean4lean 27,848 decls, con-leche/con-ron 27,851 decls
-    --verified, strictly [propext, Quot.sound, Classical.choice]).
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
+    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
+    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
+    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
+    commit are recorded in Palomar's mechanical verification report.
 alignment:
   namespace: "QmTuran"
   statements:
