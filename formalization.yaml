@@ -1,111 +1,138 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Disproof of the Universal First-Index Turan Inequality for Inverse Matroid Kazhdan-Lusztig Polynomials"
+  name: >-
+    Disproof of the Universal First-Index Turan Inequality for Inverse Matroid Kazhdan-Lusztig Polynomials
   description: >-
-    Lean 4 formalization disproving the universal first-index Turan inequality
-    q_1(M)^2 >= q_0(M) * q_2(M) for finite, simple, 3-connected matroids Q_M(t)
-    at rank 5 (the smallest rank where q_2 can be nonzero, since
-    deg Q_M <= floor((rk M - 1)/2); explicitly left open in Badalov, arXiv:2609.13417),
-    and proving that the first-index Turan ratio q_1(M)^2 / (q_0(M) * q_2(M))
-    can be made arbitrarily small, via the Gabidulin MRD-coalescence matroid
-    family G_{5, 8, q} for all prime powers q >= 16.
+    Lean 4 formalization disproving the universal first-index Turan inequality q_1(M)^2 >= q_0(M) * q_2(M)
+    for finite, simple, 3-connected matroids Q_M(t) at rank 5 (the smallest rank where q_2 can be nonzero,
+    since deg Q_M <= floor((rk M - 1)/2); explicitly left open in Badalov, arXiv:2609.13417), and proving
+    that the first-index Turan ratio q_1(M)^2 / (q_0(M) * q_2(M)) can be made arbitrarily small, via the
+    Gabidulin MRD-coalescence matroid family G_{5, 8, q} for all prime powers q >= 16. Novelty is stated
+    relative to the open problem in Badalov (arXiv:2609.13417) and the cited papers; broader priority
+    across the wider literature is left open.
   authors:
-    - "Jacob (@Jac0xb)"
-  license: "Apache-2.0"
+  - Jacob (@Jac0xb)
+  license: Apache-2.0
   responsible_maintainers:
-    - "Jacob (@Jac0xb)"
-
+  - Jacob (@Jac0xb)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05B35"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B35
 sources:
-  - title: "Disproof of the universal first-index log-concavity of inverse matroid Kazhdan-Lusztig polynomials at rank 5 via Gabidulin MRD coalescence"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Original rank-5 counterexample family G_{5, 8, q} and Lean 4 formalization
-      developed by Jacob (@Jac0xb) with AI assistance.
-  - title: "Prescribed Turan sign patterns for inverse Kazhdan-Lusztig polynomials of matroids"
-    authors: ["Elias Badalov"]
-    location: "https://arxiv.org/abs/2609.13417"
-    year: 2026
-    type: "paper"
-    relationship: "background"
-    note: "Disproved log-concavity of Q_M(t) for every nonempty internal index set S subset {2, 3, ...} and explicitly left open the universal first-index Turan inequality q_1(M)^2 >= q_0(M) * q_2(M)."
-  - title: "The inverse Kazhdan-Lusztig polynomial of a matroid"
-    authors: ["Alice L. L. Gao", "Matthew H. Y. Xie"]
-    location: "https://arxiv.org/abs/2007.15349"
-    year: 2021
-    type: "paper"
-    relationship: "background"
-    note: "J. Combin. Theory Ser. B 151 (2021), 375-392. Introduced Q_M(t) via incidence-algebra inversion of P_M(t) (with deg Q_M <= floor((rk M - 1)/2), so rk 5 is the smallest rank where q_2 can be nonzero) and conjectured its log-concavity."
-  - title: "The Kazhdan-Lusztig polynomial of a matroid"
-    authors: ["Ben Elias", "Nicholas Proudfoot", "Max Wakefield"]
-    location: "https://arxiv.org/abs/1412.7408"
-    year: 2016
-    type: "paper"
-    relationship: "background"
-    note: "Adv. Math. 299 (2016), 36-70. Introduced P_M(t) via recursive low-degree truncation of characteristic polynomial convolutions."
-  - title: "Chow polynomials and chain polynomials of matroids are not log-concave"
-    authors: ["Gergely Berczi", "Basile Coron", "Christopher Eur", "Shiyue Li"]
-    location: "https://arxiv.org/abs/2610.17135"
-    year: 2026
-    type: "paper"
-    relationship: "background"
-    note: "Introduced the hyperplane-coalescence construction used to disprove log-concavity of matroid Chow and chain polynomials."
-
+- title: >-
+    Disproof of the universal first-index log-concavity of inverse matroid Kazhdan-Lusztig polynomials
+    at rank 5 via Gabidulin MRD coalescence
+  type: original-proof
+  relationship: other
+  note: >-
+    Original rank-5 counterexample family G_{5, 8, q} and Lean 4 formalization developed by Jacob (@Jac0xb)
+    with AI assistance.
+- title: Prescribed Turan sign patterns for inverse Kazhdan-Lusztig polynomials of matroids
+  authors:
+  - Elias Badalov
+  location: https://arxiv.org/abs/2609.13417
+  year: 2026
+  type: paper
+  relationship: background
+  note: >-
+    Disproved log-concavity of Q_M(t) for every nonempty internal index set S subset {2, 3, ...} and explicitly
+    left open the universal first-index Turan inequality q_1(M)^2 >= q_0(M) * q_2(M).
+- title: The inverse Kazhdan-Lusztig polynomial of a matroid
+  authors:
+  - Alice L. L. Gao
+  - Matthew H. Y. Xie
+  location: https://arxiv.org/abs/2007.15349
+  year: 2021
+  type: paper
+  relationship: background
+  note: >-
+    J. Combin. Theory Ser. B 151 (2021), 375-392. Introduced Q_M(t) via incidence-algebra inversion of
+    P_M(t) (with deg Q_M <= floor((rk M - 1)/2), so rk 5 is the smallest rank where q_2 can be nonzero)
+    and conjectured its log-concavity.
+- title: The Kazhdan-Lusztig polynomial of a matroid
+  authors:
+  - Ben Elias
+  - Nicholas Proudfoot
+  - Max Wakefield
+  location: https://arxiv.org/abs/1412.7408
+  year: 2016
+  type: paper
+  relationship: background
+  note: >-
+    Adv. Math. 299 (2016), 36-70. Introduced P_M(t) via recursive low-degree truncation of characteristic
+    polynomial convolutions.
+- title: Chow polynomials and chain polynomials of matroids are not log-concave
+  authors:
+  - Gergely Berczi
+  - Basile Coron
+  - Christopher Eur
+  - Shiyue Li
+  location: https://arxiv.org/abs/2610.17135
+  year: 2026
+  type: paper
+  relationship: background
+  note: >-
+    Introduced the hyperplane-coalescence construction used to disprove log-concavity of matroid Chow
+    and chain polynomials.
 related_formalizations: []
-
 status:
   scope: >-
-    Complete end-to-end formalization from Whitney-Oxley rank axioms, lattice of
-    flats, Mobius function, characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t),
-    and inverse Kazhdan-Lusztig polynomial Q_M(t), proving exact universal rank-5 flag
-    f-vector formulas, the Gabidulin MRD coalescence construction G_{5, 8, q}, its
-    simplicity and Tutte 3-connectivity for q >= 16, and exact Taylor-shifted polynomial
+    Complete end-to-end formalization from Whitney-Oxley rank axioms, lattice of flats, Mobius function,
+    characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t), and inverse Kazhdan-Lusztig polynomial
+    Q_M(t), proving exact universal rank-5 flag f-vector formulas, the Gabidulin MRD coalescence construction
+    G_{5, 8, q}, its simplicity and Tutte 3-connectivity for q >= 16, and exact Taylor-shifted polynomial
     witnesses for both main theorems. Zero sorry, zero native_decide, zero set_option.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["AI-assisted (LLM)"]
-      framework: "Automated theorem proving workflow"
-      tool_setup: "AI-assisted counterexample discovery and Lean 4 formalization with Mathlib v4.35.0"
+  - method: agent
+    models:
+    - AI-assisted (LLM)
+    framework: Automated theorem proving workflow
+    tool_setup: AI-assisted counterexample discovery and Lean 4 formalization with Mathlib v4.35.0
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
-    Checked locally prior to submission with `lake build` and `lake comparator --config
-    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
-    this commit are recorded in Palomar's mechanical verification report.
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb). Checked
+    locally prior to submission with `lake build` and `lake comparator --config comparator.json --paranoid`;
+    authoritative build, warning, and kernel verification results for this commit are recorded in Palomar's
+    mechanical verification report.
 fidelity:
-  divergences: "None known; FinMatroid, IsSimple, IsThreeConnected, mu, charPoly, klPoly, and invKLPoly follow standard textbook definitions directly."
-
+  divergences: >-
+    None known; FinMatroid, IsSimple, IsThreeConnected, mu, charPoly, klPoly, and invKLPoly follow standard
+    textbook definitions directly.
 review:
-  status: "self-assessed"
-  reviewers: ["Jacob (@Jac0xb)"]
+  status: self-assessed
+  reviewers:
+  - Jacob (@Jac0xb)
   notes: >-
-    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
-    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
-    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
-    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
-    commit are recorded in Palomar's mechanical verification report.
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to submission.
+    Verified locally with `lake build` and `lake comparator --config comparator.json --paranoid` (permitted
+    axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or `native_decide` in Solution
+    modules); authoritative build, warning, and kernel checks for this commit are recorded in Palomar's
+    mechanical verification report.
 alignment:
-  namespace: "QmTuran"
+  namespace: QmTuran
   statements:
-    - source: "Existence of a finite, simple, 3-connected rank-5 matroid with q_1(M)^2 < q_0(M) * q_2(M) and q_0, q_1, q_2 > 0"
-      lean: "QmTuran.exists_simple_threeConnected_rank5_invKL_not_logConcave_deg1"
-      module: "Challenge"
-      status: "proved"
-      note: "Witnessed by G_{5, 8, 16} over GaloisField 2 4."
-    - source: "For every C : Nat, existence of a finite, simple, 3-connected rank-5 matroid with C * q_1(M)^2 < q_0(M) * q_2(M) and q_0, q_1, q_2 > 0"
-      lean: "QmTuran.invKL_first_turan_ratio_arbitrarily_small"
-      module: "Challenge"
-      status: "proved"
-      note: "Witnessed by G_{5, 8, 2^k} over GaloisField 2 k for sufficiently large k."
-
-acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, lean4lean, NanoDa, con-leche, con-ron)."
+  - source: >-
+      Existence of a finite, simple, 3-connected rank-5 matroid with q_1(M)^2 < q_0(M) * q_2(M) and q_0,
+      q_1, q_2 > 0
+    lean: QmTuran.exists_simple_threeConnected_rank5_invKL_not_logConcave_deg1
+    module: Challenge
+    status: proved
+    note: Witnessed by G_{5, 8, 16} over GaloisField 2 4.
+  - source: >-
+      For every C : Nat, existence of a finite, simple, 3-connected rank-5 matroid with C * q_1(M)^2 <
+      q_0(M) * q_2(M) and q_0, q_1, q_2 > 0
+    lean: QmTuran.invKL_first_turan_ratio_arbitrarily_small
+    module: Challenge
+    status: proved
+    note: Witnessed by G_{5, 8, 2^k} over GaloisField 2 k for sufficiently large k.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, lean4lean, NanoDa, con-leche,
+  con-ron).

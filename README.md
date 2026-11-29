@@ -2,6 +2,8 @@
 
 Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization disproving the universal first-index Turán inequality $q_1(M)^2 \ge q_0(M) q_2(M)$ for finite, simple, $3$-connected matroids at rank $5$ — the smallest rank where $q_2$ can be nonzero (explicitly left open in Badalov, [arXiv:2609.13417](https://arxiv.org/abs/2609.13417)) — and proving that the first-index Turán ratio $q_1(M)^2 / (q_0(M) q_2(M))$ can be made arbitrarily small via the Gabidulin MRD-coalescence family $G_{5,8,q}$ for all prime powers $q \ge 16$.
 
+*Priority note:* Novelty is stated relative to the open problem in Badalov ([arXiv:2609.13417](https://arxiv.org/abs/2609.13417)) and the cited references; broader priority across the wider literature is left open.
+
 ## Exported Theorems (`Challenge.lean`)
 
 - `QmTuran.exists_simple_threeConnected_rank5_invKL_not_logConcave_deg1`
