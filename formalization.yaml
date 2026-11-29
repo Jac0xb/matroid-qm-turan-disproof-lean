@@ -4,12 +4,16 @@ project:
   name: >-
     Disproof of the Universal First-Index Turan Inequality for Inverse Matroid Kazhdan-Lusztig Polynomials
   description: >-
-    Lean 4 formalization disproving the universal first-index Turan inequality q_1(M)^2 >= q_0(M) * q_2(M)
-    for finite, simple, 3-connected matroids Q_M(t) at rank 5 (the smallest rank where q_2 can be nonzero,
-    since deg Q_M <= floor((rk M - 1)/2); explicitly left open in Badalov, arXiv:2609.13417), and proving
-    that the first-index Turan ratio q_1(M)^2 / (q_0(M) * q_2(M)) can be made arbitrarily small, via the
-    Gabidulin MRD-coalescence matroid family G_{5, 8, q} for all prime powers q >= 16. Novelty is stated
-    relative to the open problem in Badalov (arXiv:2609.13417) and the cited papers; broader priority
+    Lean 4.35.0 formalization disproving the universal first-index Turan inequality q_1(M)^2 >= q_0(M)
+    * q_2(M) for finite, simple, 3-connected matroids Q_M(t) at rank 5 (the smallest rank where q_2 can
+    be nonzero, since deg Q_M <= floor((rk M - 1)/2); explicitly left open in Badalov, arXiv:2609.13417),
+    and proving that the first-index Turan ratio q_1(M)^2 / (q_0(M) * q_2(M)) can be made arbitrarily
+    small. The two compared theorems in Challenge.lean state pure existential results (existence of a
+    finite, simple, 3-connected rank-5 witness with q_1^2 < q_0 * q_2, and for every C : Nat existence
+    of one with C * q_1^2 < q_0 * q_2); internally in Solution modules, these existentials are witnessed
+    by Gabidulin MRD-coalescence matroids G_{5, 8, 2^k} over GaloisField 2 k (that named family is an
+    internal proof construction rather than part of the compared Challenge.lean statements). Novelty is
+    stated relative to the open problem in Badalov (arXiv:2609.13417) and the cited papers; broader priority
     across the wider literature is left open.
   authors:
   - Jacob (@Jac0xb)
@@ -82,9 +86,10 @@ status:
   scope: >-
     Complete end-to-end formalization from Whitney-Oxley rank axioms, lattice of flats, Mobius function,
     characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t), and inverse Kazhdan-Lusztig polynomial
-    Q_M(t), proving exact universal rank-5 flag f-vector formulas, the Gabidulin MRD coalescence construction
-    G_{5, 8, q}, its simplicity and Tutte 3-connectivity for q >= 16, and exact Taylor-shifted polynomial
-    witnesses for both main theorems. Zero sorry, zero native_decide, zero set_option.
+    Q_M(t). Compared Challenge.lean theorems prove existence of a simple, 3-connected rank-5 counterexample
+    and arbitrarily small first-index Turan ratio (for every C : Nat); internally in Solution modules,
+    these are witnessed by Gabidulin MRD-coalescence matroids G_{5, 8, 2^k}. Zero sorry, zero native_decide,
+    zero set_option outside Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -126,13 +131,17 @@ alignment:
     lean: QmTuran.exists_simple_threeConnected_rank5_invKL_not_logConcave_deg1
     module: Challenge
     status: proved
-    note: Witnessed by G_{5, 8, 16} over GaloisField 2 4.
+    note: >-
+      Compared existential theorem (witnessed internally in Solution by G_{5, 8, 16} over GaloisField
+      2 4).
   - source: >-
       For every C : Nat, existence of a finite, simple, 3-connected rank-5 matroid with C * q_1(M)^2 <
       q_0(M) * q_2(M) and q_0, q_1, q_2 > 0
     lean: QmTuran.invKL_first_turan_ratio_arbitrarily_small
     module: Challenge
     status: proved
-    note: Witnessed by G_{5, 8, 2^k} over GaloisField 2 k for sufficiently large k.
+    note: >-
+      Compared existential theorem for every C : Nat (witnessed internally in Solution by G_{5, 8, 2^k}
+      for sufficiently large k; the named family is internal to Solution, not part of the compared statement).
 acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, lean4lean, NanoDa, con-leche,
   con-ron).
